@@ -1,0 +1,40 @@
+<%# Shared by add-book and edit-book. Expects: book, errors, action, submitText %>
+<% if (errors.length) { %>
+<div class="alert alert-danger">
+    <ul class="mb-0">
+        <% errors.forEach(function (e) { %><li><%= e %></li><% }) %>
+    </ul>
+</div>
+<% } %>
+<form method="post" action="<%= action %>">
+    <div class="mb-3"><label class="form-label" for="title">Title *</label><input class="form-control" type="text" id="title" name="title" placeholder="Book title" required="required" value="<%= book.title || '' %>"></div>
+    <div class="mb-3"><label class="form-label" for="authors">Author(s) *</label><input class="form-control" type="text" id="authors" name="authors" placeholder="Separate multiple authors with commas" required="required" value="<%= book.authors || '' %>"></div>
+    <div class="row">
+        <div class="col-md-6 col-xl-auto">
+            <div class="mb-3"><label class="form-label" for="published">Date of Publication *</label><input class="form-control" type="date" id="published" name="published" required="required" value="<%= book.published || '' %>"></div>
+        </div>
+        <div class="col-md-6 col-xl-auto">
+            <div class="mb-3"><label class="form-label" for="publisher">Publisher *</label><input class="form-control" type="text" id="publisher" name="publisher" placeholder="Publisher name" required="required" value="<%= book.publisher || '' %>"></div>
+        </div>
+    </div>
+    <div class="mb-3"><label class="form-label" for="owned">Ownership Status *</label>
+        <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="owned" name="owned" <%= book.owned ? 'checked' : '' %>><label class="form-check-label" for="owned">I own this book</label></div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-xl-auto">
+            <div class="mb-3"><label class="form-label" for="ddc">DDC</label><input class="form-control" type="text" id="ddc" name="ddc" placeholder="Dewey Decimal, e.g. 813.54" value="<%= book.ddc || '' %>"></div>
+        </div>
+        <div class="col-md-6 col-xl-auto">
+            <div class="mb-3"><label class="form-label" for="lcc">LCC</label><input class="form-control" type="text" id="lcc" name="lcc" placeholder="Library of Congress, e.g. PS3558.E63" value="<%= book.lcc || '' %>"></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-xl-auto">
+            <div class="mb-3"><label class="form-label" for="isbn10">ISBN-10</label><input class="form-control" type="text" id="isbn10" name="isbn10" placeholder="10 digits" value="<%= book.isbn10 || '' %>"></div>
+        </div>
+        <div class="col-md-6 col-xl-auto">
+            <div class="mb-3"><label class="form-label" for="isbn13">ISBN-13</label><input class="form-control" type="text" id="isbn13" name="isbn13" placeholder="13 digits" value="<%= book.isbn13 || '' %>"></div>
+        </div>
+    </div>
+    <div class="mt-2"><button class="btn btn-primary me-2" type="submit"><%= submitText %></button><a class="btn btn-outline-secondary" role="button" href="/books">Cancel</a></div>
+</form>

@@ -1,0 +1,11 @@
+<nav class="navbar navbar-expand-md bg-dark py-3" data-bs-theme="dark">
+    <div class="container"><a class="navbar-brand" href="/">Book Tracker</a><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navcol-1"><span class="visually-hidden">Toggle navigation</span><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse flex-grow-0 order-md-first" id="navcol-1">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link <%= locals.active === 'home' ? 'active' : '' %>" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link <%= locals.active === 'books' ? 'active' : '' %>" href="/books">My Books</a></li>
+                <li class="nav-item"><a class="nav-link <%= locals.active === 'add' ? 'active' : '' %>" href="/books/add">Add Book</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
