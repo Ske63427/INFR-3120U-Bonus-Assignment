@@ -1,11 +1,24 @@
 <nav class="navbar navbar-expand-md bg-dark py-3" data-bs-theme="dark">
-    <div class="container"><a class="navbar-brand" href="/">Book Tracker</a><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navcol-1"><span class="visually-hidden">Toggle navigation</span><span class="navbar-toggler-icon"></span></button>
-        <div class="collapse navbar-collapse flex-grow-0 order-md-first" id="navcol-1">
-            <ul class="navbar-nav me-auto">
+    <div class="container"><a class="navbar-brand d-md-none" href="/">Book Tracker</a><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navcol-1"><span class="visually-hidden">Toggle navigation</span><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navcol-1">
+            <ul class="navbar-nav nav-side">
                 <li class="nav-item"><a class="nav-link <%= locals.active === 'home' ? 'active' : '' %>" href="/">Home</a></li>
                 <li class="nav-item"><a class="nav-link <%= locals.active === 'books' ? 'active' : '' %>" href="/books">My Books</a></li>
+                <% if (locals.user) { %>
                 <li class="nav-item"><a class="nav-link <%= locals.active === 'add' ? 'active' : '' %>" href="/books/add">Add Book</a></li>
+                <% } %>
             </ul>
+            <a class="navbar-brand d-none d-md-block mx-0 px-3" href="/">Book Tracker</a>
+            <div class="nav-side d-md-flex justify-content-end mt-3 mt-md-0">
+                <% if (locals.user) { %>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="navbar-text">Signed in as <%= locals.user.displayName %></span>
+                    <form class="m-0" method="post" action="/logout"><button class="btn btn-outline-secondary btn-sm" type="submit">Log Out</button></form>
+                </div>
+                <% } else { %>
+                <a class="btn btn-primary btn-sm <%= locals.active === 'login' ? 'active' : '' %>" role="button" href="/login">Log In</a>
+                <% } %>
+            </div>
         </div>
     </div>
 </nav>

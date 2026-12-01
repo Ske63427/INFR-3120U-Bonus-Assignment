@@ -5,7 +5,7 @@
                 <div class="col-md-10 col-xl-8 mx-auto text-center">
                     <div>
                         <h1 class="fw-bold mb-3">Keep track of every book you own</h1>
-                        <p class="mb-4 lead">Log your books with their title, authors, publisher, publication date and catalogue numbers, then browse and edit your list any time.</p><a class="btn btn-primary me-2 px-4 py-2" role="button" href="/books">View My Books</a><a class="btn btn-outline-primary px-4 py-2" role="button" href="/books/add">Add a Book</a>
+                        <p class="mb-4 lead">Log your books with their title, authors, publisher, publication date and catalogue numbers, then browse and edit your list any time.</p><a class="btn btn-primary me-2 px-4 py-2" role="button" href="/books">View My Books</a><% if (user) { %><a class="btn btn-outline-primary px-4 py-2" role="button" href="/books/add">Add a Book</a><% } else { %><a class="btn btn-outline-primary px-4 py-2" role="button" href="/login">Log In to Add Books</a><% } %>
                     </div>
                 </div>
             </div>

@@ -1,0 +1,17 @@
+.nav-side {
+    flex: 1 1 0;
+}
+
+.google-unavailable {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.google-unavailable:hover,
+.google-unavailable:focus,
+.google-unavailable:active {
+    color: var(--bs-btn-color) !important;
+    background-color: transparent !important;
+    border-color: var(--bs-btn-border-color) !important;
+    box-shadow: none !important;
+}

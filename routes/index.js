@@ -1,5 +1,7 @@
 var express = require('express');
+var createError = require('http-errors');
 var Book = require('../models/book');
+var requireAuth = require('../middleware/require-auth');
 
 var router = express.Router();
 
@@ -27,7 +29,7 @@ function validate(book) {
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express' });
+  res.render('index', { title: 'Home', active: 'home' });
 });
 
 router.get('/books', async function (req, res, next) {
@@ -37,13 +39,13 @@ router.get('/books', async function (req, res, next) {
   } catch (err) { next(err); }
 });
 
-// CRUD Functionality
-router.get('/books/add', function (req, res) {
+// CRUD Functionality (create, update and delete require login)
+router.get('/books/add', requireAuth, function (req, res) {
   res.render('add-book', { title: 'Add a Book', active: 'add', book: {}, errors: [] });
 });
 
 
-router.post('/books/add', async function (req, res, next) {
+router.post('/books/add', requireAuth, async function (req, res, next) {
   try {
     var book = bookFromForm(req.body);
     var errors = validate(book);
@@ -55,7 +57,7 @@ router.post('/books/add', async function (req, res, next) {
   } catch (err) { next(err); }
 });
 
-router.get('/books/edit/:id', async function (req, res, next) {
+router.get('/books/edit/:id', requireAuth, async function (req, res, next) {
   try {
     var book = await Book.findById(req.params.id);
     if (!book) return next(createError(404, 'Book not found'));
@@ -63,7 +65,7 @@ router.get('/books/edit/:id', async function (req, res, next) {
   } catch (err) { next(err); }
 });
 
-router.post('/books/edit/:id', async function (req, res, next) {
+router.post('/books/edit/:id', requireAuth, async function (req, res, next) {
   try {
     var book = bookFromForm(req.body);
     book.id = req.params.id;
@@ -77,7 +79,7 @@ router.post('/books/edit/:id', async function (req, res, next) {
   } catch (err) { next(err); }
 });
 
-router.post('/books/delete/:id', async function (req, res, next) {
+router.post('/books/delete/:id', requireAuth, async function (req, res, next) {
   try {
     await Book.remove(req.params.id);
     res.redirect('/books');
